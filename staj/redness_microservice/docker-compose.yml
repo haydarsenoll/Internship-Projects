@@ -1,0 +1,27 @@
+﻿services:
+  redness-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: redness-microservice:latest
+    container_name: redness-service
+    restart: unless-stopped
+    ports:
+      - "${PORT:-5002}:5002"
+    environment:
+      PORT: "5002"
+      DEBUG: "${DEBUG:-false}"
+      CONFIDENCE_THRESHOLD: "${CONFIDENCE_THRESHOLD:-0.25}"
+      MODEL_PATH: "best_redness.pt"
+      KMP_DUPLICATE_LIB_OK: "TRUE"
+    volumes:
+      - redness-logs:/app/logs
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5002/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+volumes:
+  redness-logs:

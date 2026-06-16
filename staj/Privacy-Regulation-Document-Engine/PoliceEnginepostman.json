@@ -1,0 +1,228 @@
+{
+  "info": {
+    "name": "Bluesense Policy Engine API",
+    "description": "Smart Beauty – Policy & Regulation Engine tüm endpoint'leri",
+    "version": "1.0.0",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "🏥 Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/health",
+        "description": "API sağlık kontrolü"
+      }
+    },
+    {
+      "name": "📄 Policies",
+      "item": [
+        {
+          "name": "Tüm Politikaları Listele",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/policies",
+            "description": "Tüm 5 politikanın özetini döner"
+          }
+        },
+        {
+          "name": "Privacy Policy Detayı",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/policies/privacy_policy?full_text=true",
+            "description": "Gizlilik politikası tam detayı"
+          }
+        },
+        {
+          "name": "Biyometrik Rıza Formu Detayı",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/policies/biometric_consent?full_text=true"
+          }
+        },
+        {
+          "name": "Çerez Politikası Detayı",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/policies/cookie_policy"
+          }
+        },
+        {
+          "name": "DPA Detayı",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/policies/dpa?full_text=true"
+          }
+        },
+        {
+          "name": "İade Politikası Detayı",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/policies/return_refund"
+          }
+        }
+      ]
+    },
+    {
+      "name": "🤖 AI Query",
+      "item": [
+        {
+          "name": "Genel Soru Sor",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/policies/query",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"Kişisel verilerimi nasıl koruyorsunuz?\",\n  \"language\": \"tr\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Biyometrik Veri Sorusu",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/policies/query",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"Yüz görüntülerimi ne kadar süre saklıyorsunuz?\",\n  \"policy_id\": \"biometric_consent\",\n  \"language\": \"tr\"\n}"
+            }
+          }
+        },
+        {
+          "name": "İade Sorusu",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/policies/query",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"Dijital ürün satın aldım, iade edebilir miyim?\",\n  \"policy_id\": \"return_refund\",\n  \"language\": \"tr\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "✅ Consent",
+      "item": [
+        {
+          "name": "Rıza Kaydet – Privacy Policy",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/consent",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": \"user_12345\",\n  \"policy_id\": \"privacy_policy\",\n  \"consented\": true,\n  \"ip_address\": \"192.168.1.1\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Rıza Kaydet – Biyometrik",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/consent",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": \"user_12345\",\n  \"policy_id\": \"biometric_consent\",\n  \"consented\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Kullanıcı Rıza Durumu Sorgula",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/consent/user_12345"
+          }
+        },
+        {
+          "name": "Rıza Geri Çek",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/api/consent/user_12345/biometric_consent"
+          }
+        }
+      ]
+    },
+    {
+      "name": "📋 DPA",
+      "item": [
+        {
+          "name": "DPA Oluştur (Vendor Bilgileriyle)",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/dpa/generate",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vendor_name\": \"Tech Solutions Ltd.\",\n  \"vendor_address\": \"123 Tech Street, Toronto, ON M5V 2T6, Canada\",\n  \"signatory_name\": \"John Smith\",\n  \"signatory_title\": \"CEO\",\n  \"agreement_date\": \"2025-06-30\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🛡️ Compliance",
+      "item": [
+        {
+          "name": "Cilt Analizi Uyumluluk Kontrolü",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/compliance/check",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"scenario\": \"skin_analysis\",\n  \"user_region\": \"CA\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Yeni Kullanıcı Uyumluluk Kontrolü",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/compliance/check",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"scenario\": \"new_user_signup\",\n  \"user_region\": \"EU\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Vendor Onboarding Kontrolü",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/compliance/check",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"scenario\": \"vendor_onboarding\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Veri Silme Talebi Kontrolü",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/compliance/check",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"scenario\": \"data_deletion_request\",\n  \"user_region\": \"EU\"\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
